@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - SINCE_TEXT=name change
+      - SINCE_DATE=2024-01-01
+      - PORT=3000
+    restart: unless-stopped
+    networks:
+      - dokploy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.days-since.rule=Host(`days.yourdomain.com`)"
+      - "traefik.http.routers.days-since.entrypoints=websecure"
+      - "traefik.http.routers.days-since.tls.certResolver=letsencrypt"
+      - "traefik.http.services.days-since.loadbalancer.server.port=3000"
+
+networks:
+  dokploy-network:
+    external: true
