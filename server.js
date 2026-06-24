@@ -10,8 +10,8 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 
 const server = http.createServer((req, res) => {
   const output = html
-    .replace("{{SINCE_TEXT}}", SINCE_TEXT)
-    .replace("{{SINCE_DATE}}", SINCE_DATE);
+    .replaceAll("{{SINCE_TEXT}}", SINCE_TEXT)
+    .replaceAll("{{SINCE_DATE}}", SINCE_DATE);
   res.writeHead(200, { "Content-Type": "text/html" });
   res.end(output);
 });
