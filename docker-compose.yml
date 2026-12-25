@@ -8,6 +8,10 @@ services:
       - SINCE_DATE=${SINCE_DATE:-2024-01-01}
       - PORT=${PORT:-3000}
     restart: unless-stopped
+    init: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
     networks:
       - dokploy-network
 

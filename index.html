@@ -10,10 +10,15 @@
     <meta property="og:description" content="How many days since {{SINCE_TEXT}}?" />
     <meta property="og:type" content="website" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700&display=swap" rel="stylesheet" />
     <style>
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("/fonts/inter-latin.woff2") format("woff2");
+      }
+
       * {
         margin: 0;
         padding: 0;
@@ -71,6 +76,7 @@
 
       .date {
         font-size: 1.125rem;
+        font-weight: 300;
         color: #71717a;
         margin-top: 2.5rem;
         letter-spacing: 0.01em;
@@ -100,9 +106,15 @@
     </div>
 
     <script>
-      const sinceDate = new Date("{{SINCE_DATE}}");
+      const [sinceYear, sinceMonth, sinceDay] = "{{SINCE_DATE}}"
+        .split("-")
+        .map(Number);
       const now = new Date();
-      const diff = Math.floor((now - sinceDate) / (1000 * 60 * 60 * 24));
+      // Anchor both ends to UTC midnight so the count reflects whole calendar
+      // days and stays correct across timezones and DST shifts.
+      const since = Date.UTC(sinceYear, sinceMonth - 1, sinceDay);
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = Math.round((today - since) / (1000 * 60 * 60 * 24));
       document.getElementById("count").textContent = diff;
     </script>
   </body>
